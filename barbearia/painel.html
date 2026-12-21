@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8372d">
+<title>Painel de agendamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/painel.css">
+<link rel="stylesheet" href="css/temas.css">
+</head>
+<body>
+
+<main id="tela-login" class="login">
+  <div class="login-cartao">
+    <div class="marca"><span class="ico" data-ico="calendar"></span></div>
+    <h1>Painel de agendamentos</h1>
+    <p class="sub">Entre para ver a sua agenda.</p>
+    <label for="email">E-mail</label>
+    <input class="entrada" id="email" type="email" autocomplete="username">
+    <label for="senha">Senha</label>
+    <input class="entrada" id="senha" type="password" autocomplete="current-password">
+    <button id="entrar" class="btn principal cheio" type="button">Entrar</button>
+    <p id="erro-login" class="erro" role="alert"></p>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header class="topo">
+    <div class="logo" id="inicial" aria-hidden="true"></div>
+    <div>
+      <h1 id="nome-negocio"></h1>
+      <p class="sub" id="hoje-texto"></p>
+    </div>
+  </header>
+
+  <div class="tela">
+    <section id="aba-agenda">
+      <div class="mes">
+        <strong id="mes"></strong>
+        <button id="ir-hoje" class="btn suave" type="button" style="padding:6px 14px">Hoje</button>
+      </div>
+      <div class="semana">
+        <button id="sem-ant" class="icone" type="button" aria-label="Semana anterior"><span class="ico" data-ico="esquerda"></span></button>
+        <div class="dias" id="dias"></div>
+        <button id="sem-prox" class="icone" type="button" aria-label="Próxima semana"><span class="ico" data-ico="direita"></span></button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>Atendimentos</span><strong id="stat-qtd">0</strong></div>
+        <div class="stat"><span>Previsto no dia</span><strong id="stat-total">R$ 0,00</strong></div>
+      </div>
+      <div id="lista-agenda"></div>
+    </section>
+
+    <section id="aba-servicos" hidden>
+      <h2 class="titulo">Serviços</h2>
+      <div id="lista-servicos"></div>
+      <button id="novo-servico" class="fab" type="button" aria-label="Novo serviço"><span class="ico" data-ico="mais"></span></button>
+    </section>
+
+    <section id="aba-horarios" hidden>
+      <h2 class="titulo">Horários</h2>
+      <div class="cartao">
+        <h3>Funcionamento</h3>
+        <p class="sub">Os clientes só veem horários dentro deste período.</p>
+        <div class="duas">
+          <div><label for="abre">Abre às</label><input class="entrada" id="abre" type="time"></div>
+          <div><label for="fecha">Fecha às</label><input class="entrada" id="fecha" type="time"></div>
+        </div>
+      </div>
+      <div class="cartao">
+        <h3>Intervalo entre horários</h3>
+        <p class="sub" style="margin-bottom:12px">De quanto em quanto tempo o cliente pode marcar.</p>
+        <div class="seg">
+          <button type="button" id="int-30" aria-pressed="true">30 minutos</button>
+          <button type="button" id="int-60" aria-pressed="false">1 hora</button>
+        </div>
+      </div>
+      <button id="salvar-horarios" class="btn principal cheio" type="button">Salvar horários</button>
+    </section>
+
+    <section id="aba-ajustes" hidden>
+      <h2 class="titulo">Ajustes</h2>
+      <div class="cartao">
+        <h3>Seu negócio</h3>
+        <label for="cfg-nome">Nome</label>
+        <input class="entrada" id="cfg-nome" maxlength="60">
+        <label for="tipo">Tipo de negócio</label>
+        <select class="entrada" id="tipo">
+          <option value="barbearia">Barbearia</option>
+          <option value="salao">Salão</option>
+          <option value="manicure">Manicure</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div class="cartao">
+        <h3>Tema</h3>
+        <p class="sub">Escolha as cores. A prévia aparece na hora.</p>
+        <div id="temas"></div>
+      </div>
+      <button id="salvar-ajustes" class="btn principal cheio" type="button">Salvar alterações</button>
+
+      <div class="cartao" style="margin-top:20px">
+        <h3>Link para os clientes</h3>
+        <p class="link-texto" id="link-texto"></p>
+        <div class="acoes">
+          <button id="copiar-link" class="btn suave" type="button"><span class="ico" data-ico="link"></span>Copiar</button>
+          <a id="abrir-link" class="btn suave" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico" data-ico="externo"></span>Abrir</a>
+        </div>
+      </div>
+      <div class="cartao">
+        <h3>Conta</h3>
+        <p class="sub" id="conta-email"></p>
+        <button id="sair" class="btn perigo cheio" type="button"><span class="ico" data-ico="sair"></span>Sair da conta</button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="barra" aria-label="Principal">
+    <div class="barra-in">
+      <button class="aba" data-aba="agenda" aria-selected="true"><span class="ico" data-ico="calendario"></span>Agenda</button>
+      <button class="aba" data-aba="servicos" aria-selected="false"><span class="ico" data-ico="tesoura"></span>Serviços</button>
+      <button class="aba" data-aba="horarios" aria-selected="false"><span class="ico" data-ico="relogio"></span>Horários</button>
+      <button class="aba" data-aba="ajustes" aria-selected="false"><span class="ico" data-ico="ajustes"></span>Ajustes</button>
+    </div>
+  </nav>
+</div>
+
+<dialog id="dlg-servico">
+  <h3 id="sv-titulo">Serviço</h3>
+  <label for="sv-nome">Nome</label>
+  <input class="entrada" id="sv-nome" maxlength="60" placeholder="Ex.: Corte">
+  <div class="duas">
+    <div><label for="sv-duracao">Duração (min)</label><input class="entrada" id="sv-duracao" type="number" min="5" max="240" step="5"></div>
+    <div><label for="sv-preco">Preço (R$)</label><input class="entrada" id="sv-preco" type="number" min="0" step="0.5"></div>
+  </div>
+  <div class="linha-opcao"><label for="sv-ativo" style="margin:0">Visível para os clientes</label><input id="sv-ativo" class="interruptor" type="checkbox" checked></div>
+  <div class="acoes">
+    <button id="sv-cancelar" class="btn suave" type="button">Cancelar</button>
+    <button id="sv-salvar" class="btn principal" type="button">Salvar</button>
+  </div>
+  <button id="sv-excluir" class="btn perigo cheio" type="button">Excluir serviço</button>
+</dialog>
+
+<dialog id="dlg-confirmar">
+  <h3>Tem certeza?</h3>
+  <p class="sub" id="conf-texto"></p>
+  <div class="acoes">
+    <button id="conf-nao" class="btn suave" type="button">Voltar</button>
+    <button id="conf-sim" class="btn perigo" type="button">Confirmar</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+:root {
+  --fundo: #f1f3f0; --cartao: #ffffff; --tinta: #1b2a2f; --suave: #5d6b70; --linha: #cfd6d2;
+  --destaque: #c8372d; --sobre-destaque: #ffffff; --apoio: #27508f; --sobre-apoio: #ffffff;
+  --ok: #1d6b3a; --erro: #c8372d;
+  --raio: 16px;
+  --sombra: 0 1px 2px rgba(20, 30, 30, .06), 0 8px 24px rgba(20, 30, 30, .07);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fundo); color: var(--tinta); line-height: 1.45; }
+.poste { height: 10px; background: repeating-linear-gradient(135deg, var(--destaque) 0 14px, var(--cartao) 14px 28px, var(--apoio) 28px 42px, var(--cartao) 42px 56px); }
+main { max-width: 460px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 4px; }
+h2 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin: 0 0 12px; }
+h2 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--destaque); color: var(--sobre-destaque); font-size: .85rem; }
+section { background: var(--cartao); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px; margin-top: 16px; }
+#aviso { min-height: 1.5em; margin: 0; color: var(--suave); }
+#aviso.erro { color: var(--erro); font-weight: 600; }
+#aviso.ok { color: var(--ok); font-weight: 600; }
+.servico { display: flex; align-items: center; gap: 12px; padding: 12px; margin: 0 0 8px; border: 1px solid var(--linha); border-radius: 12px; cursor: pointer; font-weight: normal; }
+.servico:has(input:checked) { border-color: var(--destaque); background: color-mix(in srgb, var(--destaque) 8%, transparent); }
+.servico input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--destaque); }
+.servico .nome { flex: 1; font-weight: 700; }
+.servico .info { color: var(--suave); font-size: .88rem; white-space: nowrap; }
+.resumo { margin: 12px 0 0; font-weight: 800; }
+label { display: block; margin: 14px 0 6px; font-weight: 700; }
+input[type=text], input:not([type]), input[type=date], textarea { width: 100%; padding: 12px; font: inherit; border: 1px solid var(--linha); border-radius: 12px; background: var(--cartao); color: inherit; }
+#horarios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.hora { padding: 10px 0; font: inherit; font-weight: 700; border: 1px solid var(--linha); border-radius: 12px; background: var(--cartao); color: var(--tinta); cursor: pointer; }
+.hora[aria-pressed=true] { background: var(--apoio); border-color: var(--apoio); color: var(--sobre-apoio); }
+.vazio { grid-column: 1 / -1; color: var(--suave); margin: 0; }
+#confirmar { width: 100%; margin-top: 18px; padding: 14px; font: inherit; font-weight: 800; border: 0; border-radius: 12px; background: var(--destaque); color: var(--sobre-destaque); cursor: pointer; }
+#confirmar:disabled { opacity: .6; cursor: default; }
+.ok-tela { text-align: center; padding: 28px 8px; }
+.ok-tela .selo { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: var(--destaque); color: var(--sobre-destaque); }
+.ok-tela svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ok-tela p { color: var(--suave); margin: 6px 0; }
+.ok-tela .destaque { color: var(--tinta); font-weight: 800; font-size: 1.1rem; }
+.ok-tela button { margin-top: 20px; padding: 12px 20px; font: inherit; font-weight: 700; border: 1px solid var(--linha); border-radius: 12px; background: var(--cartao); color: var(--tinta); cursor: pointer; }
+:focus-visible { outline: 3px solid var(--apoio); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

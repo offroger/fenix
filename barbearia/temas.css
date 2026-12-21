@@ -1,0 +1,22 @@
+html[data-tema="escuro-dourado"] {
+  --fundo: #14130f; --cartao: #1f1d17; --tinta: #f1ead8; --suave: #a89f88; --linha: #3a362a;
+  --destaque: #d4a437; --sobre-destaque: #14130f; --apoio: #e9c46a; --sobre-apoio: #14130f;
+  --ok: #7fd18b; --erro: #ff8a7a; --sombra: 0 0 0 1px #3a362a;
+}
+html[data-tema="rosa-suave"] {
+  --fundo: #fbf1f0; --cartao: #ffffff; --tinta: #3a2530; --suave: #85646f; --linha: #ecd3d3;
+  --destaque: #c2456d; --sobre-destaque: #ffffff; --apoio: #7a3358; --sobre-apoio: #ffffff;
+  --erro: #b3261e;
+}
+html[data-tema="verde-natural"] {
+  --fundo: #eff4ee; --cartao: #ffffff; --tinta: #1d2e22; --suave: #56695b; --linha: #cddccf;
+  --destaque: #2f7d4f; --sobre-destaque: #ffffff; --apoio: #1f5c3a; --sobre-apoio: #ffffff;
+  --erro: #b3261e;
+}
+html[data-tema="neutro"] {
+  --fundo: #f3f4f6; --cartao: #ffffff; --tinta: #1f2937; --suave: #6b7280; --linha: #d1d5db;
+  --destaque: #374151; --sobre-destaque: #ffffff; --apoio: #2563eb; --sobre-apoio: #ffffff;
+  --erro: #b3261e;
+}
+/* Só barbearia usa o poste listrado; os outros tipos ganham uma faixa lisa */
+html[data-tipo]:not([data-tipo="barbearia"]) .poste { background: var(--destaque); height: 6px; }

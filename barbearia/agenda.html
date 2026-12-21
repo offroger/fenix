@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar horário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/temas.css">
+</head>
+<body>
+<div class="poste" aria-hidden="true"></div>
+<main>
+  <h1 id="titulo">Agendar horário</h1>
+  <p id="aviso" role="status"></p>
+
+  <section id="passo-servicos">
+    <h2><span class="n">1</span><span id="t-servicos">O que vai fazer?</span></h2>
+    <div id="servicos"></div>
+    <p id="resumo" class="resumo"></p>
+  </section>
+
+  <section id="passo-dia" hidden>
+    <h2><span class="n">2</span>Qual dia?</h2>
+    <input id="dia" type="date">
+  </section>
+
+  <section id="passo-hora" hidden>
+    <h2><span class="n">3</span>Qual horário?</h2>
+    <div id="horarios"></div>
+  </section>
+
+  <section id="passo-dados" hidden>
+    <h2><span class="n">4</span>Seus dados</h2>
+    <label for="nome">Nome</label>
+    <input id="nome" autocomplete="name" maxlength="80">
+    <label for="obs" id="t-obs">Detalhes (opcional)</label>
+    <textarea id="obs" rows="3" maxlength="300"></textarea>
+    <button id="confirmar" type="button">Confirmar horário</button>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
